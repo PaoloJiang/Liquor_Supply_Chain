@@ -1,0 +1,160 @@
+DOCKER QUICK START GUIDE
+========================
+
+PREREQUISITES
+-------------
+✓ Docker Desktop installed and running
+✓ Docker Compose included (bundled with Docker Desktop)
+
+FIRST TIME SETUP
+----------------
+
+1. Open PowerShell and navigate to docker directory:
+   cd d:\Liquor_Supply_Chain\docker
+
+2. (Optional) Copy and configure environment file:
+   copy .env.docker.example .env
+   # Edit .env file with your settings
+
+3. Start all services:
+   .\start.ps1
+
+   This will:
+   - Build Docker images for server and client
+   - Start MongoDB, Redis, Flask server, and Vue.js frontend
+   - Expose services on localhost
+
+4. Access your application:
+   Frontend: http://localhost
+   Backend API: http://localhost:5000
+   API Documentation: http://localhost:5000/api
+
+MANAGEMENT COMMANDS
+-------------------
+
+View logs:
+  .\logs.ps1
+
+View specific service logs:
+  .\logs.ps1 -Service server
+  .\logs.ps1 -Service client
+
+Restart services:
+  .\restart.ps1
+
+Stop all services:
+  .\stop.ps1
+
+Remove everything (including data):
+  docker-compose down -v
+
+Check container status:
+  docker-compose ps
+
+USEFUL DOCKER COMMANDS
+----------------------
+
+View running containers:
+  docker ps
+
+View all containers (including stopped):
+  docker ps -a
+
+View container logs:
+  docker logs liquor_server
+  docker logs liquor_client
+
+Access MongoDB shell:
+  docker exec -it liquor_mongodb mongosh
+
+Access Redis CLI:
+  docker exec -it liquor_redis redis-cli
+
+Rebuild specific service:
+  docker-compose up -d --build server
+
+TROUBLESHOOTING
+---------------
+
+1. Port conflicts:
+   Check if ports 80, 5000, 27017, 6379 are available
+   Modify ports in docker-compose.yml if needed
+
+2. Container health issues:
+   docker-compose logs mongodb
+   docker-compose logs redis
+   docker-compose logs server
+
+3. Clear all data and start fresh:
+   docker-compose down -v
+   docker system prune -a
+
+4. Check Docker Desktop is running:
+   docker info
+
+SERVICE ARCHITECTURE
+-------------------
+
+┌─────────────┐
+│   Client    │  (Vue.js + Nginx)
+│  Port: 80   │
+└──────┬──────┘
+       │
+       │ HTTP
+       ↓
+┌─────────────┐
+│   Server    │  (Flask + Gunicorn)
+│  Port: 5000 │
+└──────┬──────┘
+       │
+       ├──────────────┐
+       ↓              ↓
+┌─────────────┐ ┌─────────────┐
+│  MongoDB    │ │    Redis    │
+│ Port: 27017 │ │  Port: 6379 │
+└─────────────┘ └─────────────┘
+
+DATA PERSISTENCE
+----------------
+
+Data is persisted using Docker volumes:
+- mongodb_data: Stores all MongoDB databases
+- redis_data: Stores Redis cache data
+
+To backup data:
+  docker run --rm -v liquornetwork_mongodb_data:/data -v $(pwd):/backup alpine tar czf /backup/mongodb_backup.tar.gz /data
+
+To restore data:
+  docker run --rm -v liquornetwork_mongodb_data:/data -v $(pwd):/backup alpine tar xzf /backup/mongodb_backup.tar.gz -C /
+
+SECURITY NOTES
+--------------
+
+1. Change SECRET_KEY in .env file before production
+2. Configure proper CORS_ORIGINS (not "*" in production)
+3. Set strong SMTP credentials for email features
+4. Consider using Docker secrets for sensitive data
+5. Keep MongoDB and Redis updated for security patches
+
+PERFORMANCE TUNING
+------------------
+
+1. Increase Gunicorn workers (currently 4):
+   Modify CMD in Dockerfile.server
+
+2. Adjust Redis max memory:
+   Add to redis service in docker-compose.yml:
+   command: redis-server --maxmemory 256mb
+
+3. MongoDB performance:
+   Ensure adequate RAM for MongoDB container
+
+NEXT STEPS
+----------
+
+1. Initialize the database with test data
+2. Create admin user account
+3. Configure reverse proxy (nginx) for production
+4. Set up SSL/TLS certificates
+5. Configure automated backups
+6. Set up monitoring and logging

@@ -1,0 +1,1071 @@
+@use 'sass:color';
+@use './variables.scss' as *;
+
+// ============================================
+// 1. CSS Reset & Base Styles
+// ============================================
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: $font-family;
+  font-size: $font-size-lg;
+  line-height: $line-height-base;
+  color: $text-primary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-smooth: antialiased;
+}
+
+body, html, #app {
+  margin: 0;
+  padding: 0;
+  background-color: $bg-main;
+  color: $text-primary;
+  min-height: 100%;
+}
+
+// ============================================
+// 2. Global Element Plus Variables Override
+// ============================================
+
+:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-light-3: #{color.adjust($color-primary, $lightness: 10%)};
+  --el-color-primary-light-5: #{color.adjust($color-primary, $lightness: 20%)};
+  --el-color-primary-light-7: #{color.adjust($color-primary, $lightness: 30%)};
+  --el-color-primary-light-8: #{color.adjust($color-primary, $lightness: 40%)};
+  --el-color-primary-light-9: #{color.adjust($color-primary, $lightness: 50%)};
+  --el-color-primary-dark-2: #{color.adjust($color-primary, $lightness: -10%)};
+  --el-color-success: #{$color-success};
+  --el-color-warning: #{$color-warning};
+  --el-color-danger: #{$color-danger};
+  --el-color-info: #{$color-info};
+  --el-border-radius-base: #{$border-radius-base};
+  --el-border-radius-sm: #{$border-radius-sm};
+  --el-border-radius-round: #{$border-radius-pill};
+  --el-font-family: $font-family;
+  --el-bg-color: #{$bg-card};
+  --el-text-color-primary: #{$text-primary};
+  --el-text-color-regular: #{$text-regular};
+  --el-text-color-secondary: #{$text-secondary};
+  --el-border-color: #{$border-color};
+  --el-border-color-light: #{$border-light};
+  --el-fill-color-light: #{$hover-bg};
+  --el-fill-color-lighter: #{$bg-secondary};
+  --el-box-shadow-base: #{$shadow-base};
+  --el-box-shadow-light: #{$shadow-sm};
+  --el-box-shadow-lighter: #{$shadow-hover};
+}
+
+// ============================================
+// 3. Typography Styles
+// ============================================
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  line-height: $line-height-tight;
+  margin: 0;
+}
+
+h1 {
+  font-size: $font-size-6xl;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-tightest;
+}
+
+h2 {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+}
+
+h3 {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-semibold;
+}
+
+h4 {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+}
+
+h5 {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+}
+
+h6 {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+}
+
+p {
+  margin: 0 0 $spacing-base 0;
+  line-height: $line-height-relaxed;
+  color: $text-regular;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary-light;
+    text-decoration: underline;
+  }
+}
+
+span {
+  font-family: inherit;
+  line-height: inherit;
+}
+
+// ============================================
+// 4. Global Component Classes
+// ============================================
+
+// Page Header - 页面标题组件
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-base;
+  border-bottom: 1px solid $border-light;
+
+  .page-title-group {
+    flex: 1;
+
+    .page-title {
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-semibold;
+      color: $text-primary;
+      letter-spacing: $letter-spacing-tight;
+      margin: 0;
+      line-height: $line-height-tight;
+    }
+
+    .page-desc {
+      font-size: $font-size-md;
+      color: $text-secondary;
+      margin: $spacing-xs 0 0 0;
+      font-weight: $font-weight-normal;
+      line-height: $line-height-base;
+    }
+  }
+
+  .page-actions {
+    display: flex;
+    gap: $spacing-sm;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}
+
+// Card Title - 卡片标题
+.card-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+}
+
+// Section Title - 区块标题
+.section-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin: 0 0 $spacing-md 0;
+}
+
+// Filter Label - 筛选标签
+.filter-label {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+  margin-bottom: $spacing-sm;
+  line-height: $line-height-tight;
+}
+
+// Text Utility Classes
+.text-primary { color: $text-primary; }
+.text-regular { color: $text-regular; }
+.text-secondary { color: $text-secondary; }
+.text-muted { color: $text-placeholder; }
+.text-sm { font-size: $font-size-base; }
+.text-xs { font-size: $font-size-sm; }
+.text-lg { font-size: $font-size-2xl; }
+.text-xl { font-size: $font-size-3xl; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Font Weight Classes
+.font-medium { font-weight: $font-weight-medium; }
+.font-semibold { font-weight: $font-weight-semibold; }
+.font-bold { font-weight: $font-weight-bold; }
+
+// ============================================
+// 5. Element Plus Component Overrides
+// ============================================
+
+// === 5.1 Button Styles ===
+.el-button {
+  border-radius: $border-radius-base;
+  transition: all $transition-base;
+  font-weight: $font-weight-medium;
+  padding: 10px 16px;
+  border: none;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &--primary {
+    background-color: $color-primary;
+    border-color: $color-primary;
+    box-shadow: 0 2px 8px rgba($color-primary, 0.2);
+
+    &:hover {
+      background-color: $color-primary-light;
+      border-color: $color-primary-light;
+      box-shadow: $shadow-primary;
+    }
+
+    &:active {
+      background-color: $color-primary-dark;
+      border-color: $color-primary-dark;
+    }
+  }
+
+  &--default {
+    background-color: $bg-secondary;
+    border-color: $border-color;
+    color: $text-primary;
+
+    &:hover {
+      background-color: $hover-bg;
+      border-color: $border-hover;
+      color: $text-primary;
+    }
+
+    &:active {
+      background-color: $active-bg;
+    }
+  }
+
+  &--success {
+    background-color: $color-success;
+    border-color: $color-success;
+
+    &:hover {
+      background-color: color.adjust($color-success, $lightness: 5%);
+      border-color: color.adjust($color-success, $lightness: 5%);
+    }
+  }
+
+  &--warning {
+    background-color: $color-warning;
+    border-color: $color-warning;
+
+    &:hover {
+      background-color: color.adjust($color-warning, $lightness: 5%);
+      border-color: color.adjust($color-warning, $lightness: 5%);
+    }
+  }
+
+  &--danger {
+    background-color: $color-danger;
+    border-color: $color-danger;
+
+    &:hover {
+      background-color: color.adjust($color-danger, $lightness: 5%);
+      border-color: color.adjust($color-danger, $lightness: 5%);
+    }
+  }
+
+  &--info {
+    background-color: $color-info;
+    border-color: $color-info;
+
+    &:hover {
+      background-color: color.adjust($color-info, $lightness: 5%);
+      border-color: color.adjust($color-info, $lightness: 5%);
+    }
+  }
+
+  &--text {
+    background: transparent;
+    border: none;
+    color: $color-primary;
+    padding: 4px 8px;
+
+    &:hover {
+      color: $color-primary-light;
+      background: transparent;
+    }
+  }
+
+  &--small {
+    padding: 8px 12px;
+    font-size: $font-size-base;
+  }
+
+  &--large {
+    padding: 12px 20px;
+    font-size: $font-size-xl;
+  }
+
+  // 胶囊按钮
+  &--primary.is-round,
+  &--default.is-round {
+    border-radius: $border-radius-pill;
+    padding: 10px 20px;
+  }
+}
+
+// === 5.2 Input Styles ===
+.el-input__wrapper {
+  border-radius: $border-radius-base;
+  box-shadow: 0 0 0 1px $border-color;
+  transition: all $transition-base;
+  padding: 8px 12px;
+
+  &:hover {
+    box-shadow: 0 0 0 1px $border-hover;
+  }
+
+  &.is-focus {
+    box-shadow: 0 0 0 2px $color-primary, 0 0 0 4px rgba($color-primary, 0.15);
+  }
+
+  .el-input__inner {
+    font-family: $font-family;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+  }
+}
+
+.el-textarea__inner {
+  border-radius: $border-radius-base;
+  box-shadow: 0 0 0 1px $border-color;
+  transition: all $transition-base;
+  font-family: $font-family;
+
+  &:hover {
+    box-shadow: 0 0 0 1px $border-hover;
+  }
+
+  &.is-focus {
+    box-shadow: 0 0 0 2px $color-primary, 0 0 0 4px rgba($color-primary, 0.15);
+  }
+}
+
+// === 5.3 Select Styles ===
+.el-select__wrapper {
+  border-radius: $border-radius-base;
+  box-shadow: 0 0 0 1px $border-color;
+  transition: all $transition-base;
+  padding: 8px 12px;
+
+  &:hover {
+    box-shadow: 0 0 0 1px $border-hover;
+  }
+
+  &.is-focus {
+    box-shadow: 0 0 0 2px $color-primary, 0 0 0 4px rgba($color-primary, 0.15);
+  }
+
+  .el-select__placeholder {
+    color: $text-placeholder;
+  }
+}
+
+.el-select-dropdown__item {
+  border-radius: $border-radius-md;
+  padding: 8px 12px;
+  margin: 2px 6px;
+  transition: background $transition-fast;
+
+  &:hover {
+    background-color: $hover-bg;
+  }
+
+  &.is-selected {
+    background-color: $selected-bg;
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.el-select-dropdown__item.selected::after {
+  display: none;
+}
+
+// === 5.4 Card Styles ===
+.el-card {
+  background-color: $bg-card;
+  border: none;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-base;
+  transition: all $transition-smooth;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+  }
+
+  .el-card__header {
+    background-color: $bg-card;
+    border-bottom: 1px solid $border-light;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-xl;
+    color: $text-primary;
+    padding: $spacing-lg $spacing-xl;
+
+    > span {
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-xl;
+    }
+  }
+
+  .el-card__body {
+    padding: $spacing-xl;
+  }
+}
+
+// === 5.5 Table Styles ===
+.el-table {
+  background-color: $bg-card;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  font-family: $font-family;
+
+  &::before {
+    display: none;
+  }
+
+  .el-table__header th {
+    background-color: $bg-secondary;
+    color: $text-secondary;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    border-bottom: 1px solid $border-color;
+    padding: $spacing-base $spacing-md;
+  }
+
+  .el-table__body td {
+    border-bottom: 1px solid $border-light;
+    padding: $spacing-base $spacing-md;
+    color: $text-primary;
+    transition: background $transition-fast;
+  }
+
+  .el-table__row {
+    transition: background $transition-fast;
+
+    &:hover > td {
+      background-color: $hover-bg;
+    }
+  }
+
+  .el-table__cell {
+    padding: $spacing-base $spacing-md;
+  }
+
+  th.el-table__cell > .cell {
+    padding-left: $spacing-md;
+    padding-right: $spacing-md;
+  }
+
+  // 斑马纹 - 极淡
+  &.el-table--striped {
+    .el-table__body tr.el-table__row--striped td {
+      background: $bg-secondary;
+    }
+  }
+
+  // 边框
+  &.el-table--border {
+    border: 1px solid $border-color;
+    border-radius: $border-radius-lg;
+  }
+}
+
+// === 5.6 Tag Styles ===
+.el-tag {
+  border-radius: $border-radius-sm;
+  padding: 4px 10px;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border: none;
+  transition: all $transition-fast;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &--small {
+    font-size: $font-size-xs;
+    padding: 2px 8px;
+  }
+
+  &--success {
+    background: rgba($color-success, 0.12);
+    color: $color-success;
+
+    &:hover {
+      background: rgba($color-success, 0.18);
+    }
+  }
+
+  &--warning {
+    background: rgba($color-warning, 0.12);
+    color: $color-warning;
+
+    &:hover {
+      background: rgba($color-warning, 0.18);
+    }
+  }
+
+  &--danger {
+    background: rgba($color-danger, 0.12);
+    color: $color-danger;
+
+    &:hover {
+      background: rgba($color-danger, 0.18);
+    }
+  }
+
+  &--info {
+    background: rgba($color-info, 0.12);
+    color: $color-info;
+
+    &:hover {
+      background: rgba($color-info, 0.18);
+    }
+  }
+
+  &--primary {
+    background: rgba($color-primary, 0.12);
+    color: $color-primary;
+
+    &:hover {
+      background: rgba($color-primary, 0.18);
+    }
+  }
+}
+
+// === 5.7 Dialog Styles ===
+.el-dialog {
+  border-radius: $border-radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+
+  .el-dialog__header {
+    padding: $spacing-xl;
+    border-bottom: 1px solid $border-light;
+    margin-right: 0;
+
+    .el-dialog__title {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-semibold;
+      color: $text-primary;
+    }
+  }
+
+  .el-dialog__body {
+    padding: $spacing-xl;
+  }
+
+  .el-dialog__footer {
+    padding: $spacing-base $spacing-xl;
+    border-top: 1px solid $border-light;
+  }
+}
+
+.el-overlay {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+// === 5.8 Message Styles ===
+.el-message {
+  border-radius: $border-radius-md;
+  padding: 12px 16px;
+  box-shadow: $shadow-lg;
+  border: none;
+  font-family: $font-family;
+
+  &--success {
+    background-color: $bg-card;
+    border-left: 4px solid $color-success;
+
+    .el-message__content {
+      color: $color-success;
+    }
+  }
+
+  &--warning {
+    background-color: $bg-card;
+    border-left: 4px solid $color-warning;
+
+    .el-message__content {
+      color: $color-warning;
+    }
+  }
+
+  &--error {
+    background-color: $bg-card;
+    border-left: 4px solid $color-danger;
+
+    .el-message__content {
+      color: $color-danger;
+    }
+  }
+
+  &--info {
+    background-color: $bg-card;
+    border-left: 4px solid $color-info;
+
+    .el-message__content {
+      color: $color-info;
+    }
+  }
+}
+
+// === 5.9 Dropdown Menu Styles ===
+.el-dropdown-menu {
+  border-radius: $border-radius-md;
+  padding: 6px;
+  box-shadow: $shadow-lg;
+  border: none;
+  background-color: $bg-card;
+}
+
+.el-dropdown-menu__item {
+  border-radius: $border-radius-md;
+  padding: 10px 12px;
+  transition: all $transition-fast;
+  color: $text-primary;
+  font-size: $font-size-md;
+
+  &:hover {
+    background-color: $hover-bg;
+    color: $text-primary;
+  }
+
+  &.is-disabled {
+    color: $text-placeholder;
+    cursor: not-allowed;
+
+    &:hover {
+      background-color: transparent;
+      color: $text-placeholder;
+    }
+  }
+}
+
+.el-dropdown-menu__item--divided {
+  border-top: none;
+  margin-top: 4px;
+
+  &::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background-color: $border-light;
+    margin: 4px 0;
+  }
+}
+
+// === 5.10 Form Styles ===
+.el-form-item__label {
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+  font-size: $font-size-md;
+}
+
+.el-form-item__error {
+  font-size: $font-size-base;
+  padding-top: 4px;
+}
+
+.el-form-item__required::before {
+  color: $color-danger;
+}
+
+// === 5.11 Pagination Styles ===
+.el-pagination {
+  font-family: $font-family;
+
+  .btn-prev,
+  .btn-next {
+    border-radius: $border-radius-base;
+    background-color: $bg-secondary;
+    border: 1px solid $border-color;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $hover-bg;
+      border-color: $border-hover;
+    }
+  }
+
+  .el-pager li {
+    border-radius: $border-radius-base;
+    transition: all $transition-fast;
+    background: transparent;
+    font-weight: $font-weight-medium;
+
+    &:hover {
+      background-color: $hover-bg;
+    }
+
+    &.is-active {
+      background-color: $color-primary;
+      color: white;
+    }
+  }
+
+  .el-pagination__jump {
+    font-weight: $font-weight-medium;
+  }
+
+  .el-pagination__total {
+    color: $text-secondary;
+    font-weight: $font-weight-normal;
+  }
+}
+
+// === 5.12 Radio & Checkbox Styles ===
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+.el-radio-button__inner {
+  border-radius: $border-radius-base;
+  transition: all $transition-fast;
+}
+
+.el-radio-group {
+  display: inline-flex;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+.el-checkbox__inner {
+  border-radius: $border-radius-sm;
+}
+
+// === 5.13 Alert Styles ===
+.el-alert {
+  border-radius: $border-radius-lg;
+  border: none;
+  padding: $spacing-base $spacing-lg;
+  margin-bottom: $spacing-base;
+
+  &.is-light {
+    background-color: rgba($color-primary, 0.08);
+    border-left: 4px solid $color-primary;
+  }
+
+  .el-alert__icon {
+    font-size: 20px;
+    color: $color-primary;
+  }
+
+  .el-alert__title {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-md;
+    color: $text-primary;
+    line-height: $line-height-base;
+
+    &.with-description {
+      margin-bottom: 4px;
+    }
+  }
+
+  .el-alert__description {
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    margin: $spacing-xs 0 0 0;
+    color: $text-regular;
+  }
+}
+
+// === 5.14 Tabs Styles ===
+.el-tabs__item {
+  font-weight: $font-weight-medium;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  &.is-active {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.el-tabs__active-bar {
+  background-color: $color-primary;
+}
+
+// === 5.15 DatePicker Styles ===
+.el-date-editor {
+  .el-input__wrapper {
+    border-radius: $border-radius-base;
+  }
+}
+
+.el-picker-panel {
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-lg;
+  border: none;
+}
+
+// === 5.16 Tooltip & Popover Styles ===
+.el-tooltip__popper,
+.el-popover.el-popper {
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-lg;
+  border: none;
+  background-color: $bg-card;
+}
+
+.el-popover__title {
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+}
+
+// === 5.17 Empty State Styles ===
+.el-empty__description {
+  color: $text-secondary;
+  font-size: $font-size-md;
+}
+
+.el-empty__image {
+  svg {
+    fill: $text-placeholder;
+  }
+}
+
+// === 5.18 Loading Styles ===
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(2px);
+}
+
+.el-loading-spinner {
+  .circular {
+    .path {
+      stroke: $color-primary;
+    }
+  }
+
+  .el-loading-text {
+    color: $text-secondary;
+    font-size: $font-size-md;
+  }
+}
+
+// === 5.19 Badge Styles ===
+.el-badge__content {
+  border-radius: $border-radius-full;
+  border: none;
+  font-weight: $font-weight-medium;
+}
+
+// === 5.20 Steps Styles ===
+.el-step__title {
+  font-weight: $font-weight-medium;
+}
+
+.el-step__description {
+  color: $text-secondary;
+}
+
+// === 5.21 Timeline Styles ===
+.el-timeline-item__content {
+  color: $text-primary;
+}
+
+.el-timeline-item__timestamp {
+  color: $text-secondary;
+  font-size: $font-size-base;
+}
+
+// ============================================
+// 6. Scrollbar Styles - Apple Style
+// ============================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+// Firefox
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+// ============================================
+// 7. Selection Styles
+// ============================================
+
+::selection {
+  background-color: rgba($color-primary, 0.2);
+  color: $text-primary;
+}
+
+// ============================================
+// 8. Focus Styles - Accessibility
+// ============================================
+
+*:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// ============================================
+// 9. Utility Classes
+// ============================================
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-base { gap: $spacing-base; }
+.gap-lg { gap: $spacing-lg; }
+.gap-xl { gap: $spacing-xl; }
+
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-base { margin-top: $spacing-base; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-base { margin-bottom: $spacing-base; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-base { padding: $spacing-base; }
+.p-lg { padding: $spacing-lg; }
+.p-xl { padding: $spacing-xl; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+// ============================================
+// 10. Animation Keyframes
+// ============================================
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}

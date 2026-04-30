@@ -1,0 +1,5 @@
+export { default as DashboardFilters } from './DashboardFilters.vue'
+export { default as DashboardKPICards } from './DashboardKPICards.vue'
+export { default as DashboardLowStock } from './DashboardLowStock.vue'
+export { default as DashboardNearExpiry } from './DashboardNearExpiry.vue'
+export { default as DashboardReplenishment } from './DashboardReplenishment.vue'

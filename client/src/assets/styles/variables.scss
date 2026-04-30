@@ -1,0 +1,234 @@
+// ============================================
+// Apple Minimalist Design System Variables
+// 基于 Apple 设计原则：克制、优雅、留白
+// ============================================
+
+// ============================================
+// 1. 色彩系统 (Color System)
+// ============================================
+
+// 主色调 - Apple 品牌色
+$color-primary: #007AFF;        // Apple 蓝 - 主要强调色
+$color-primary-light: #0077ED; // 浅蓝 - 悬停状态
+$color-primary-dark: #0051D4;  // 深蓝 - 按下状态
+
+// 背景色 - 三层灰度体系
+$bg-main: #F5F5F7;              // 全局主背景 - Apple 灰色
+$bg-card: #FFFFFF;              // 卡片背景 - 纯白色
+$bg-secondary: #FAFAFA;         // 次要背景 - 极浅灰
+
+// 文字色 - 层级对比
+$text-primary: #1D1D1F;         // 主要文字 - 近黑色（Apple 特征）
+$text-regular: #424245;         // 常规文字 - 中灰
+$text-secondary: #86868B;       // 次要文字 - 中等灰色
+$text-placeholder: #AEAEB2;     // 占位符文字 - 浅灰
+
+// 边框色 - 极淡分隔线
+$border-color: rgba(0, 0, 0, 0.06);    // 边框
+$border-light: rgba(0, 0, 0, 0.04);   // 分隔线
+$border-hover: rgba(0, 0, 0, 0.1);    // 悬停边框
+
+// 状态色 - Apple 标准状态色
+$color-success: #34C759;         // 成功 - 绿色
+$color-warning: #FF9500;         // 警告 - 橙色
+$color-danger: #FF3B30;         // 错误 - 红色
+$color-info: #5AC8FA;           // 信息 - 天蓝
+$color-purple: #AF52DE;         // 紫色 - 特殊状态
+
+// 悬停和选中背景
+$hover-bg: rgba(0, 0, 0, 0.04);      // 悬停背景
+$active-bg: rgba(0, 0, 0, 0.08);    // 选中背景
+$selected-bg: rgba(0, 122, 255, 0.08); // 选中状态背景
+
+// ============================================
+// 2. 字体系统 (Typography)
+// ============================================
+
+// 字体栈 - Apple 优先字体
+$font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Helvetica, Arial, "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+// 字体栈 - 中文优先
+$font-family-cn: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+// 数字字体 - Apple 使用 DIN Alternate
+$font-family-number: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+
+// 字号层级
+$font-size-xs: 11px;              // 11px - 微小文字
+$font-size-sm: 12px;             // 12px - 标签文字
+$font-size-base: 13px;           // 13px - 正文辅助
+$font-size-md: 14px;             // 14px - 正文
+$font-size-lg: 15px;            // 15px - 正文标准
+$font-size-xl: 16px;            // 16px - 副标题
+$font-size-2xl: 18px;           // 18px - 小标题
+$font-size-3xl: 20px;           // 20px - H3
+$font-size-4xl: 24px;           // 24px - H2
+$font-size-5xl: 28px;           // 28px - H1
+$font-size-6xl: 32px;           // 32px - 大标题
+
+// 行高
+$line-height-tight: 1.2;         // 紧凑行高
+$line-height-base: 1.5;         // 基础行高
+$line-height-relaxed: 1.6;      // 宽松行高
+$line-height-loose: 1.8;        // 松流行高
+
+// 字间距 - Apple 特征：负字间距
+$letter-spacing-tightest: -0.5px;  // -0.5px - 大标题
+$letter-spacing-tight: -0.3px;     // -0.3px - 中标题
+$letter-spacing-normal: 0;         // 0 - 正文
+$letter-spacing-wide: 0.5px;       // 0.5px - 标签
+$letter-spacing-wider: 1px;         // 1px - 大写标签
+
+// 字重
+$font-weight-normal: 400;       // 正常
+$font-weight-medium: 500;       // 中等
+$font-weight-semibold: 600;     // 半粗
+$font-weight-bold: 700;        // 粗体
+
+// ============================================
+// 3. 间距系统 (Spacing)
+// ============================================
+
+$spacing-0: 0;                   // 0px
+$spacing-xs: 4px;               // 4px - 紧凑间距
+$spacing-sm: 8px;               // 8px - 小间距
+$spacing-md: 12px;              // 12px - 中等间距
+$spacing-base: 16px;            // 16px - 基础间距
+$spacing-lg: 20px;              // 20px - 大间距
+$spacing-xl: 24px;              // 24px - 页面边距
+$spacing-2xl: 32px;             // 32px - 大区块
+$spacing-3xl: 40px;             // 40px - 超大区块
+$spacing-4xl: 48px;             // 48px - 页面级间距
+
+// ============================================
+// 4. 圆角系统 (Border Radius)
+// ============================================
+
+$border-radius-sm: 6px;         // 6px - 标签、小按钮
+$border-radius-base: 8px;       // 8px - 按钮、输入框
+$border-radius-md: 10px;        // 10px - 菜单项
+$border-radius-lg: 12px;        // 12px - 卡片
+$border-radius-xl: 14px;        // 14px - 模态框
+$border-radius-2xl: 16px;       // 16px - 大卡片
+$border-radius-pill: 20px;      // 20px - 胶囊按钮
+$border-radius-full: 9999px;   // 9999px - 全圆角
+
+// ============================================
+// 5. 阴影系统 (Shadows)
+// ============================================
+
+// 微阴影 - 轻微浮起
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+// 卡片阴影 - 正常状态
+$shadow-base: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+// 悬停阴影 - 增强浮起
+$shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+// 浮动阴影 - 弹窗、菜单
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+// 强调阴影 - 主要按钮
+$shadow-primary: 0 4px 12px rgba(0, 122, 255, 0.3);
+
+// 内阴影 - 输入框聚焦
+$shadow-inner: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+
+// ============================================
+// 6. 过渡动画 (Transitions)
+// ============================================
+
+$transition-fast: 0.15s ease;                   // 快速过渡
+$transition-base: 0.2s ease;                    // 基础过渡
+$transition-smooth: 0.25s cubic-bezier(0.25, 0.1, 0.25, 1); // 平滑过渡
+$transition-slow: 0.3s ease;                    // 慢速过渡
+
+// ============================================
+// 7. 布局系统 (Layout)
+// ============================================
+
+// 侧边栏
+$sidebar-width: 220px;           // 侧边栏宽度
+$sidebar-collapsed-width: 64px;   // 折叠宽度
+$header-height: 60px;            // 头部高度
+
+// 内容区
+$content-max-width: 1440px;       // 最大内容宽度
+$content-padding: 24px;          // 内容区内边距
+
+// ============================================
+// 8. Z-Index 层级
+// ============================================
+
+$z-index-dropdown: 1000;          // 下拉菜单
+$z-index-sticky: 1020;           // 吸顶元素
+$z-index-fixed: 1030;           // 固定元素
+$z-index-modal-backdrop: 1040;   // 模态遮罩
+$z-index-modal: 1050;            // 模态框
+$z-index-popover: 1060;         // 气泡提示
+$z-index-tooltip: 1070;         // 工具提示
+$z-index-toast: 1080;           // 消息提示
+
+// ============================================
+// 9. 断点系统 (Breakpoints)
+// ============================================
+
+$breakpoint-xs: 480px;           // 超小屏幕
+$breakpoint-sm: 640px;           // 小屏幕
+$breakpoint-md: 768px;           // 中等屏幕
+$breakpoint-lg: 1024px;          // 大屏幕
+$breakpoint-xl: 1280px;          // 超大屏幕
+$breakpoint-2xl: 1536px;         // 2K 屏幕
+
+// ============================================
+// 10. CSS 变量导出 (供 JavaScript 使用)
+// ============================================
+
+:root {
+  // 色彩
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-danger: #{$color-danger};
+  --color-info: #{$color-info};
+
+  // 背景
+  --bg-main: #{$bg-main};
+  --bg-card: #{$bg-card};
+  --bg-secondary: #{$bg-secondary};
+
+  // 文字
+  --text-primary: #{$text-primary};
+  --text-regular: #{$text-regular};
+  --text-secondary: #{$text-secondary};
+  --text-placeholder: #{$text-placeholder};
+
+  // 字体
+  --font-family: #{$font-family};
+  --font-family-number: #{$font-family-number};
+
+  // 间距
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-base: #{$spacing-base};
+  --spacing-lg: #{$spacing-lg};
+  --spacing-xl: #{$spacing-xl};
+
+  // 圆角
+  --border-radius-sm: #{$border-radius-sm};
+  --border-radius-base: #{$border-radius-base};
+  --border-radius-lg: #{$border-radius-lg};
+  --border-radius-xl: #{$border-radius-xl};
+
+  // 阴影
+  --shadow-base: #{$shadow-base};
+  --shadow-hover: #{$shadow-hover};
+
+  // 过渡
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+  --transition-smooth: #{$transition-smooth};
+}

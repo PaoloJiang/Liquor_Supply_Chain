@@ -1,0 +1,484 @@
+// ============================================
+// Apple Minimalist Mixins
+// 常用的样式混入
+// ============================================
+
+@import './variables.scss';
+
+// ============================================
+// 1. Flexbox Mixins
+// ============================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// ============================================
+// 2. Grid Mixins
+// ============================================
+
+@mixin grid($columns: 12, $gap: 20px) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+@mixin grid-responsive($columns: (1, 2, 3, 4)) {
+  display: grid;
+  grid-template-columns: repeat(nth($columns, 1), 1fr);
+  gap: $spacing-base;
+
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: repeat(nth($columns, 2), 1fr);
+  }
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(nth($columns, 3), 1fr);
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    grid-template-columns: repeat(nth($columns, 4), 1fr);
+  }
+}
+
+// ============================================
+// 3. Typography Mixins
+// ============================================
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-ellipsis($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin heading-style($size: 24px, $weight: 600, $spacing: -0.3px) {
+  font-size: $size;
+  font-weight: $weight;
+  letter-spacing: $spacing;
+  color: $text-primary;
+  line-height: $line-height-tight;
+  margin: 0;
+}
+
+// ============================================
+// 4. Card Mixins
+// ============================================
+
+@mixin card {
+  background-color: $bg-card;
+  border: none;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-base;
+  transition: all $transition-smooth;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+  }
+}
+
+@mixin card-padding($padding: $spacing-xl) {
+  padding: $padding;
+}
+
+@mixin card-hover {
+  transition: all $transition-smooth;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// 5. Button Mixins
+// ============================================
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: $border-radius-base;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-md;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $color-primary;
+  color: white;
+  box-shadow: 0 2px 8px rgba($color-primary, 0.2);
+
+  &:hover {
+    background-color: $color-primary-light;
+    box-shadow: $shadow-primary;
+  }
+}
+
+@mixin button-default {
+  @include button-base;
+  background-color: $bg-secondary;
+  color: $text-primary;
+  border: 1px solid $border-color;
+
+  &:hover {
+    background-color: $hover-bg;
+    border-color: $border-hover;
+  }
+}
+
+@mixin button-text {
+  @include button-base;
+  background: transparent;
+  color: $color-primary;
+  padding: 4px 8px;
+
+  &:hover {
+    background: transparent;
+    text-decoration: underline;
+  }
+}
+
+@mixin button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+
+  &:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  &:active {
+    transform: none;
+  }
+}
+
+// ============================================
+// 6. Input Mixins
+// ============================================
+
+@mixin input-base {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-base;
+  font-size: $font-size-md;
+  font-family: $font-family;
+  color: $text-primary;
+  background-color: $bg-card;
+  transition: all $transition-base;
+
+  &::placeholder {
+    color: $text-placeholder;
+  }
+
+  &:hover {
+    border-color: $border-hover;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 2px rgba($color-primary, 0.15);
+  }
+
+  &:disabled {
+    background-color: $bg-secondary;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================
+// 7. Badge & Tag Mixins
+// ============================================
+
+@mixin tag-base {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  transition: all $transition-fast;
+}
+
+@mixin tag-success {
+  @include tag-base;
+  background: rgba($color-success, 0.12);
+  color: $color-success;
+}
+
+@mixin tag-warning {
+  @include tag-base;
+  background: rgba($color-warning, 0.12);
+  color: $color-warning;
+}
+
+@mixin tag-danger {
+  @include tag-base;
+  background: rgba($color-danger, 0.12);
+  color: $color-danger;
+}
+
+@mixin tag-info {
+  @include tag-base;
+  background: rgba($color-info, 0.12);
+  color: $color-info;
+}
+
+// ============================================
+// 8. Shadow Mixins
+// ============================================
+
+@mixin shadow-sm {
+  box-shadow: $shadow-sm;
+}
+
+@mixin shadow-base {
+  box-shadow: $shadow-base;
+}
+
+@mixin shadow-hover {
+  box-shadow: $shadow-hover;
+}
+
+@mixin shadow-lg {
+  box-shadow: $shadow-lg;
+}
+
+@mixin shadow-primary {
+  box-shadow: $shadow-primary;
+}
+
+// ============================================
+// 9. Responsive Mixins
+// ============================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: #{$breakpoint-xs}) {
+      @content;
+    }
+  } @else if $breakpoint == sm {
+    @media (max-width: #{$breakpoint-sm}) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (max-width: #{$breakpoint-md}) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (max-width: #{$breakpoint-lg}) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (max-width: #{$breakpoint-xl}) {
+      @content;
+    }
+  }
+}
+
+@mixin respond-from($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: #{$breakpoint-sm}) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: #{$breakpoint-md}) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: #{$breakpoint-lg}) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: #{$breakpoint-xl}) {
+      @content;
+    }
+  }
+}
+
+// ============================================
+// 10. Animation Mixins
+// ============================================
+
+@mixin fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+@mixin slide-up {
+  animation: slideUp 0.4s ease;
+}
+
+@mixin pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@mixin skeleton-loading {
+  background: linear-gradient(
+    90deg,
+    $bg-secondary 25%,
+    $hover-bg 50%,
+    $bg-secondary 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// ============================================
+// 11. Scrollbar Mixin
+// ============================================
+
+@mixin custom-scrollbar($width: 8px, $track: transparent, $thumb: rgba(0, 0, 0, 0.15)) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+// ============================================
+// 12. Loading Spinner Mixin
+// ============================================
+
+@mixin spinner($size: 24px, $color: $color-primary) {
+  width: $size;
+  height: $size;
+  border: 3px solid rgba($color, 0.2);
+  border-top-color: $color;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ============================================
+// 13. Overlay Mixin
+// ============================================
+
+@mixin overlay($color: rgba(0, 0, 0, 0.5)) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $color;
+  backdrop-filter: blur(4px);
+  z-index: $z-index-modal-backdrop;
+}
+
+// ============================================
+// 14. Truncate Mixin
+// ============================================
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ============================================
+// 15. Aspect Ratio Mixin
+// ============================================
+
+@mixin aspect-ratio($width: 16, $height: 9) {
+  position: relative;
+  width: 100%;
+  padding-bottom: ($height / $width) * 100%;
+
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

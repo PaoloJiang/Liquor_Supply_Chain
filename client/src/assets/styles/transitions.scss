@@ -1,0 +1,323 @@
+// ============================================
+// Apple Minimalist Transitions & Animations
+// 统一的过渡动画系统
+// ============================================
+
+@import './variables.scss';
+
+// ============================================
+// 1. Vue Transition Classes
+// ============================================
+
+// 淡入淡出
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-smooth;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// 滑入淡出
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition: all $transition-smooth;
+}
+
+.slide-fade-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.slide-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+// 缩放淡出
+.scale-fade-enter-active,
+.scale-fade-leave-active {
+  transition: all $transition-smooth;
+}
+
+.scale-fade-enter-from {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.scale-fade-leave-to {
+  opacity: 0;
+  transform: scale(1.02);
+}
+
+// 左滑
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: all $transition-smooth;
+}
+
+.slide-left-enter-from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+// 右滑
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all $transition-smooth;
+}
+
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+// 弹跳
+.bounce-enter-active,
+.bounce-leave-active {
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.bounce-enter-from,
+.bounce-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+// ============================================
+// 2. Element Plus Transitions
+// ============================================
+
+// Dialog 弹窗
+.el-dialog-enter-active,
+.el-dialog-leave-active {
+  transition: all $transition-smooth;
+
+  .el-dialog {
+    transition: all $transition-smooth;
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.el-dialog-enter-from,
+.el-dialog-leave-to {
+  opacity: 0;
+
+  .el-dialog {
+    transform: scale(0.95) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+// Dropdown 下拉
+.el-dropdown-menu-enter-active,
+.el-dropdown-menu-leave-active {
+  transition: all $transition-base;
+}
+
+.el-dropdown-menu-enter-from,
+.el-dropdown-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+// Select 选择器
+.el-select-dropdown-enter-active,
+.el-select-dropdown-leave-active {
+  transition: all $transition-base;
+}
+
+.el-select-dropdown-enter-from,
+.el-select-dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+// Tooltip 提示
+.el-tooltip__popper-enter-active,
+.el-tooltip__popper-leave-active {
+  transition: all $transition-base;
+}
+
+.el-tooltip__popper-enter-from,
+.el-tooltip__popper-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+// Message 消息
+.el-message-enter-active,
+.el-message-leave-active {
+  transition: all $transition-base;
+}
+
+.el-message-enter-from {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.el-message-leave-to {
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+// Collapse 折叠
+.el-collapse-transition-enter-active,
+.el-collapse-transition-leave-active {
+  transition: all $transition-smooth;
+  overflow: hidden;
+}
+
+.el-collapse-transition-enter-from,
+.el-collapse-transition-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+// ============================================
+// 3. Page Transitions
+// ============================================
+
+.page-enter-active,
+.page-leave-active {
+  transition: all $transition-smooth;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+// ============================================
+// 4. List Item Transitions
+// ============================================
+
+.list-enter-active,
+.list-leave-active {
+  transition: all $transition-smooth;
+}
+
+.list-enter-from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+// 移动排序
+.list-move {
+  transition: transform $transition-smooth;
+}
+
+// ============================================
+// 5. Transition Utilities
+// ============================================
+
+// 延迟工具类
+@for $i from 1 through 10 {
+  .transition-delay-#{$i} {
+    transition-delay: #{$i * 0.05}s;
+    animation-delay: #{$i * 0.05}s;
+  }
+}
+
+// 快速过渡
+.transition-fast {
+  transition-duration: $transition-fast !important;
+}
+
+// 慢速过渡
+.transition-slow {
+  transition-duration: $transition-slow !important;
+}
+
+// 禁用过渡
+.no-transition {
+  transition: none !important;
+}
+
+// ============================================
+// 6. Hover Transitions
+// ============================================
+
+// 悬停上移
+.hover-lift {
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+// 悬停缩放
+.hover-scale {
+  transition: all $transition-base;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+// 悬停发光
+.hover-glow {
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: 0 0 20px rgba($color-primary, 0.2);
+  }
+}
+
+// 悬停边框
+.hover-border {
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+// ============================================
+// 7. Active Transitions
+// ============================================
+
+// 点击缩小
+.active-press {
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+// 点击下沉
+.active-sink {
+  transition: all $transition-fast;
+
+  &:active {
+    transform: translateY(1px);
+    opacity: 0.9;
+  }
+}
